@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de Conceptos Técnicos | SONDA</title>
+
+<style>
+:root {
+    --azul: #00529b;
+    --azul-oscuro: #003865;
+    --verde: #00a878;
+    --gris: #f3f5f7;
+    --texto: #263445;
+    --borde: #dce3ea;
+    --blanco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--gris);
+    color: var(--texto);
+}
+
+header {
+    background: linear-gradient(110deg, var(--azul-oscuro), var(--azul));
+    color: white;
+    padding: 25px 30px;
+    border-bottom: 5px solid var(--verde);
+}
+
+.header-content {
+    max-width: 1250px;
+    margin: auto;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+header p {
+    margin: 7px 0 0;
+    opacity: .9;
+}
+
+.container {
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 0 18px;
+}
+
+.card {
+    background: var(--blanco);
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.card h2 {
+    color: var(--azul);
+    font-size: 18px;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e8eef4;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 650;
+    color: #34495e;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #ccd6df;
+    border-radius: 7px;
+    padding: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    background: white;
+    color: var(--texto);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(0,82,155,.1);
+}
+
+textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--azul);
+    font-weight: 750;
+    margin: 22px 0 10px;
+}
+
+.number {
+    background: var(--azul);
+    color: white;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+}
+
+.help {
+    font-size: 12px;
+    color: #687887;
+    margin-top: 5px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    filter: brightness(.94);
+    transform: translateY(-1px);
+}
+
+.primary {
+    background: var(--azul);
+    color: white;
+}
+
+.success {
+    background: var(--verde);
+    color: white;
+}
+
+.secondary {
+    background: #e8edf2;
+    color: #263445;
+}
+
+.danger {
+    background: #c0392b;
+    color: white;
+}
+
+.preview {
+    background: #f8fafc;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 22px;
+    min-height: 200px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.preview h3 {
+    color: var(--azul);
+}
+
+.notice {
+    padding: 12px 15px;
+    border-left: 4px solid var(--verde);
+    background: #eefaf6;
+    border-radius: 5px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+footer {
+    text-align: center;
+    color: #718096;
+    padding: 15px;
+    font-size: 12px;
+}
+
+@media(max-width: 800px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        padding: 20px;
+    }
+    header h1 {
+        font-size: 20px;
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .card {
+        padding: 17px;
+    }
+    .actions button {
+        width: 100%;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+    header, .formulario, .actions, footer, .notice {
+        display: none !important;
+    }
+    .container {
+        margin: 0;
+        max-width: 100%;
+        padding: 0;
+    }
+    .card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+    .preview {
+        border: none;
+        background: white;
+        padding: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>Generador de Conceptos Técnicos</h1>
+        <p>SONDA | Soporte Técnico en Sitio – Comfenalco</p>
+    </div>
+</header>
+
+<div class="container">
+
+<div class="card formulario">
+    <h2>Información general del caso</h2>
+
+    <div class="grid">
+
+        <div class="field">
+            <label>Número de ticket</label>
+            <input id="ticket" placeholder="Ej. INC0012345">
+        </div>
+
+        <div class="field">
+            <label>Nombre del usuario</label>
+            <input id="usuario" placeholder="Nombre del usuario">
+        </div>
+
+        <div class="field">
+            <label>Sede / Ubicación</label>
+            <input id="sede" placeholder="Sede o dependencia">
+        </div>
+
+        <div class="field">
+            <label>Tipo de activo</label>
+            <select id="activoTipo">
+                <option value="equipo de cómputo">Equipo de cómputo</option>
+                <option value="portátil">Portátil</option>
+                <option value="equipo de escritorio">Equipo de escritorio</option>
+                <option value="impresora">Impresora</option>
+                <option value="monitor">Monitor</option>
+                <option value="teléfono IP">Teléfono IP</option>
+                <option value="otro dispositivo">Otro dispositivo</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Marca</label>
+            <input id="marca" placeholder="Ej. Lenovo, HP, Epson">
+        </div>
+
+        <div class="field">
+            <label>Modelo</label>
+            <input id="modelo" placeholder="Referencia del equipo">
+        </div>
+
+        <div class="field">
+            <label>Número de activo / placa</label>
+            <input id="placa" placeholder="Número de inventario">
+        </div>
+
+        <div class="field">
+            <label>Número de serie</label>
+            <input id="serial" placeholder="Serial del dispositivo">
+        </div>
+
+        <div class="field">
+            <label>Clasificación de la falla</label>
+            <select id="clasificacion">
+                <option value="Hardware">Hardware</option>
+                <option value="Software">Software</option>
+                <option value="Redes y conectividad">Redes y conectividad</option>
+                <option value="Mixta (hardware y software)">Mixta (hardware y software)</option>
+            </select>
+        </div>
+
+        <div class="field full">
+            <label>Casuística del incidente</label>
+            <select id="caso" onchange="cargarCaso()">
+                <option value="">Seleccione una casuística</option>
+                <option value="pantalla">Monitor o pantalla con líneas, franjas o distorsión</option>
+                <option value="cargador">Cargador con conexión intermitente</option>
+                <option value="bateria">Batería no carga</option>
+                <option value="red">Falla de conexión a red o internet</option>
+                <option value="cable">Cable de red defectuoso</option>
+                <option value="vpn">Falla de red corporativa o VPN</option>
+                <option value="teams">Falla de cámara o micrófono en Teams</option>
+                <option value="microfono">Micrófono no funciona</option>
+                <option value="camara">Cámara no funciona</option>
+                <option value="impresora">Falla de impresión</option>
+                <option value="teclado">Falla de teclado</option>
+                <option value="touchpad">Falla de touchpad</option>
+                <option value="bisagra">Daño en bisagras o estructura</option>
+                <option value="ram">Falla de memoria RAM</option>
+                <option value="disco">Falla de almacenamiento</option>
+                <option value="windows">Falla del sistema operativo Windows</option>
+                <option value="drivers">Falla de controladores o drivers</option>
+                <option value="software">Falla de aplicación o software</option>
+                <option value="mantenimiento">Mantenimiento preventivo o correctivo</option>
+                <option value="fisico">Daño físico del equipo</option>
+                <option value="reemplazo">Recomendación de cambio de equipo</option>
+                <option value="otro">Otra casuística</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="notice" style="margin-top:18px">
+        Las plantillas son una base de redacción. Verifique y ajuste el contenido
+        según las actividades realmente ejecutadas y los resultados obtenidos.
+    </div>
+
+    <div class="section-label">
+        <span class="number">2</span> ALCANCE
+    </div>
+    <textarea id="alcance" placeholder="Describa el alcance de la atención técnica..."></textarea>
+
+    <div class="section-label">
+        <span class="number">3</span> REVISIONES
+    </div>
+    <textarea id="revisiones" placeholder="Describa las validaciones y revisiones realizadas..."></textarea>
+
+    <div class="section-label">
+        <span class="number">4</span> DESCRIPCIÓN TÉCNICA DE LA SOLUCIÓN
+    </div>
+    <textarea id="solucion" placeholder="Describa técnicamente las actividades y la solución aplicada..."></textarea>
+
+    <div class="section-label">
+        <span class="number">5</span> RECOMENDACIONES TÉCNICAS
+    </div>
+    <textarea id="recomendaciones" placeholder="Incluya las recomendaciones técnicas..."></textarea>
+
+    <div class="section-label">
+        <span class="number">6</span> VALIDACIÓN DE BORRADO DE INFORMACIÓN
+    </div>
+    <textarea id="borrado"></textarea>
+
+    <div class="actions">
+        <button class="primary" onclick="generarConcepto()">Generar concepto</button>
+        <button class="success" onclick="copiarConcepto()">Copiar concepto</button>
+        <button class="secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
+        <button class="danger" onclick="limpiarFormulario()">Limpiar formulario</button>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Vista previa del concepto técnico</h2>
+    <div class="preview" id="resultado">
+        El concepto técnico aparecerá aquí una vez se genere.
+    </div>
+    <div class="actions">
+        <button class="success" onclick="copiarConcepto()">Copiar texto generado</button>
+    </div>
+</div>
+
+</div>
+
+<footer>
+    Generador de Conceptos Técnicos | Herramienta de apoyo para soporte técnico
+</footer>
+
+<script>
+
+const plantillas = {
+
+pantalla: {
+    alcance: "Se realiza la evaluación técnica del monitor o pantalla reportada por el usuario, con el propósito de identificar las condiciones en las que se presenta la novedad visual y determinar si el comportamiento corresponde a una anomalía de visualización o a una posible afectación de hardware.",
+    revisiones: "Se realiza inspección visual del dispositivo y se verifica la presencia de líneas, franjas, cambios de color o distorsiones en la imagen. Se revisan las conexiones de alimentación y de video, así como las condiciones generales de funcionamiento. Se debe registrar si la novedad persiste durante las pruebas realizadas.",
+    solucion: "De acuerdo con la novedad identificada, se documenta el comportamiento presentado por el dispositivo. Si las pruebas confirman que la anomalía persiste y se descartan problemas de conexión o configuración, se determina la necesidad de gestionar la revisión especializada o el reemplazo del monitor.",
+    recomendaciones: "Se recomienda gestionar la revisión técnica especializada o el cambio del dispositivo cuando la falla persista. Evitar manipular el panel o ejercer presión sobre la pantalla y mantener las conexiones en condiciones adecuadas."
+},
+
+cargador: {
+    alcance: "Se realiza la revisión técnica del sistema de alimentación del equipo portátil, debido a que el usuario reporta intermitencia en el proceso de carga y necesidad de acomodar o mover el conector para conseguir que el dispositivo reciba energía.",
+    revisiones: "Se verifica el estado físico del cargador, cable de alimentación, adaptador y conector. Se observa el comportamiento de carga al conectar el dispositivo y se identifica si existe intermitencia o pérdida de contacto. Se contempla la revisión del puerto de carga para descartar daños físicos visibles.",
+    solucion: "Se documenta la intermitencia presentada durante la conexión del cargador. La novedad puede estar relacionada con el adaptador, el cable, el conector o el puerto de alimentación del equipo. Si no se dispone de pruebas cruzadas, no se establece un componente específico como causa definitiva. Se recomienda gestionar la validación o sustitución del elemento que corresponda.",
+    recomendaciones: "Se recomienda evitar mover o forzar el conector para mantener la carga, ya que esta práctica puede ocasionar daños adicionales. Gestionar la prueba con un cargador compatible y certificado y, de persistir la novedad, solicitar revisión del puerto de carga."
+},
+
+bateria: {
+    alcance: "Se realiza la evaluación del sistema de alimentación y carga del equipo portátil, debido a que el usuario reporta que la batería no recibe carga o que el equipo requiere permanecer conectado al adaptador de corriente para funcionar.",
+    revisiones: "Se verifica la conexión del cargador, el reconocimiento de la alimentación eléctrica y el comportamiento del indicador de carga. Se revisa el estado físico de la batería y sus conexiones cuando las condiciones de intervención lo permiten. Se documenta si el equipo funciona únicamente conectado a la corriente.",
+    solucion: "Se registra la condición de funcionamiento identificada. La novedad puede estar relacionada con la batería, el adaptador, el puerto de carga o el circuito interno de alimentación. Se recomienda gestionar diagnóstico especializado y determinar el componente que requiere intervención antes de efectuar su reemplazo.",
+    recomendaciones: "Se recomienda evitar depender permanentemente de la conexión eléctrica sin una evaluación del sistema de carga. Gestionar revisión especializada y, si se confirma deterioro de la batería o del sistema de alimentación, tramitar el reemplazo correspondiente."
+},
+
+red: {
+    alcance: "Se realiza la atención de la novedad de conectividad reportada por el usuario, con el propósito de identificar posibles afectaciones en la conexión de red y restablecer el acceso a los servicios corporativos y recursos tecnológicos.",
+    revisiones: "Se verifican las conexiones físicas, el cable de red, el punto de conexión y el estado de conectividad del equipo. Se realizan las validaciones de configuración de red que correspondan y se comprueba la disponibilidad de conexión con los recursos autorizados.",
+    solucion: "Se documentan las acciones ejecutadas durante el diagnóstico y la atención de la novedad de conectividad. La solución debe corresponder a la intervención efectivamente realizada, indicando los ajustes de red, correcciones de configuración o restablecimiento de conexión que hayan sido validados.",
+    recomendaciones: "Se recomienda mantener las conexiones físicas en buen estado, evitar desconectar o manipular el cableado sin autorización y reportar oportunamente cualquier recurrencia de la novedad."
+},
+
+cable: {
+    alcance: "Se realiza la revisión de la conexión de red del puesto de trabajo, considerando el cableado que permite la comunicación entre los dispositivos y la infraestructura de red.",
+    revisiones: "Se inspecciona el cable de red y sus conectores, verificando posibles daños físicos, falsos contactos o deterioro. Se valida el comportamiento de la conexión y se identifica si la novedad afecta uno o varios dispositivos conectados.",
+    solucion: "Cuando se confirma que el cable presenta fallas, se procede con su sustitución por uno en condiciones adecuadas. Posteriormente se realizan las validaciones de conectividad correspondientes para comprobar el restablecimiento del servicio.",
+    recomendaciones: "Se recomienda evitar dobleces pronunciados, tensión o manipulación inadecuada del cableado. Mantener las conexiones organizadas y reportar cualquier intermitencia de red."
+},
+
+vpn: {
+    alcance: "Se realiza la atención de la novedad relacionada con el acceso a la red corporativa y/o conexión VPN, con el objetivo de validar las condiciones de autenticación, configuración y conectividad requeridas para el acceso a los servicios institucionales.",
+    revisiones: "Se verifican las credenciales de acceso, el estado de la conexión de red, la configuración del cliente VPN y los certificados requeridos. Se valida el comportamiento de autenticación y se identifican posibles inconsistencias en los parámetros de conexión.",
+    solucion: "Se documentan los ajustes realizados en las credenciales, certificados y configuración del cliente VPN, de acuerdo con las acciones efectivamente ejecutadas. Se registra el resultado de las pruebas de acceso a la red corporativa y a los recursos institucionales.",
+    recomendaciones: "Se recomienda mantener actualizadas las credenciales de acceso, no compartir información de autenticación y reportar oportunamente cualquier error de conexión o vencimiento de certificados."
+},
+
+teams: {
+    alcance: "Se contempla la revisión de los dispositivos de audio y video utilizados en Microsoft Teams, con el fin de identificar posibles inconvenientes de configuración, permisos, controladores o funcionamiento de los periféricos.",
+    revisiones: "Se deben validar los dispositivos seleccionados en Teams, los permisos de cámara y micrófono del sistema operativo, los controladores instalados y las configuraciones de audio y video. Registrar las pruebas que efectivamente se hayan podido realizar.",
+    solucion: "Se documentan los ajustes realizados en la configuración de dispositivos, permisos o controladores, según corresponda. Si no fue posible realizar la validación con el usuario o acceder al equipo, se deja constancia de que no se cuenta con un diagnóstico definitivo y se requiere una revisión posterior.",
+    recomendaciones: "Se recomienda verificar la selección de cámara y micrófono antes de las reuniones, mantener actualizados Teams y los controladores, y coordinar una validación con el usuario si la novedad continúa."
+},
+
+microfono: {
+    alcance: "Se realiza la revisión del sistema de captura de audio del equipo, debido a la novedad reportada en el funcionamiento del micrófono durante las actividades de comunicación y reuniones virtuales.",
+    revisiones: "Se verifican los dispositivos de entrada de audio, los niveles de volumen, los permisos de acceso al micrófono y el estado de los controladores. Se revisa la configuración del dispositivo en el sistema operativo y en la aplicación utilizada.",
+    solucion: "Se documentan los ajustes de configuración o actualización de controladores realizados. Cuando las pruebas posteriores confirman el funcionamiento correcto del micrófono, se registra el restablecimiento del servicio de captura de audio.",
+    recomendaciones: "Se recomienda mantener actualizados los controladores de audio, verificar los permisos de acceso al micrófono y comprobar el dispositivo de entrada seleccionado antes de utilizar aplicaciones de videoconferencia."
+},
+
+camara: {
+    alcance: "Se realiza la evaluación del dispositivo de captura de video del equipo, con el propósito de identificar inconvenientes de funcionamiento, reconocimiento o configuración de la cámara.",
+    revisiones: "Se verifican los permisos de cámara, la configuración de privacidad de Windows, el reconocimiento del dispositivo y el estado de los controladores. Se revisa su disponibilidad desde la aplicación correspondiente.",
+    solucion: "Se registran los ajustes de configuración, permisos o controladores realizados durante la atención. El restablecimiento del funcionamiento debe quedar sujeto a la validación mediante una prueba de cámara.",
+    recomendaciones: "Se recomienda mantener actualizados los controladores, verificar los permisos de privacidad y evitar que otras aplicaciones mantengan la cámara ocupada."
+},
+
+impresora: {
+    alcance: "Se realiza la revisión técnica de la impresora reportada, con el propósito de identificar la novedad de impresión y validar las condiciones de funcionamiento del dispositivo, su configuración y los parámetros asociados a los documentos generados.",
+    revisiones: "Se verifica el estado general del dispositivo, las conexiones, los controladores y las preferencias de impresión. Se realizan pruebas de impresión y se revisan los parámetros de configuración, como tamaño de papel, orientación, márgenes, calidad y formato, de acuerdo con la novedad reportada.",
+    solucion: "Se documentan los ajustes efectuados y los resultados obtenidos en las pruebas. Si la falla persiste después de validar la configuración y realizar los ajustes correspondientes, se recomienda gestionar revisión especializada o reemplazo del dispositivo, según el diagnóstico.",
+    recomendaciones: "Se recomienda mantener actualizados los controladores, utilizar los consumibles adecuados y verificar los parámetros de impresión. Si persiste la novedad, gestionar el cambio o revisión técnica del dispositivo."
+},
+
+teclado: {
+    alcance: "Se realiza la evaluación del teclado del equipo debido a novedades reportadas en el reconocimiento o funcionamiento de una o varias teclas.",
+    revisiones: "Se inspecciona el estado físico del teclado y se realizan pruebas de digitación. Se verifican posibles obstrucciones, daños visibles, configuración del idioma y reconocimiento del dispositivo por el sistema operativo.",
+    solucion: "Se documentan los ajustes de configuración o acciones de mantenimiento realizadas. Si se identifica una afectación física que impide el funcionamiento normal, se recomienda gestionar la reparación o sustitución del componente.",
+    recomendaciones: "Se recomienda evitar derrames de líquidos, acumulación de residuos y presión excesiva sobre las teclas. Gestionar revisión especializada si la falla continúa."
+},
+
+touchpad: {
+    alcance: "Se realiza la revisión del dispositivo apuntador integrado del equipo portátil, debido a novedades en el desplazamiento, movimiento del cursor o reconocimiento de las funciones táctiles.",
+    revisiones: "Se verifica la configuración del touchpad, su habilitación en el sistema operativo, el estado del controlador y el comportamiento del cursor. Se inspecciona la superficie para identificar posibles daños u obstrucciones.",
+    solucion: "Se documentan los ajustes realizados en la configuración o los controladores. Si la novedad persiste y se evidencia una afectación física, se recomienda gestionar la revisión o sustitución del componente.",
+    recomendaciones: "Se recomienda mantener limpia y seca la superficie del touchpad y evitar golpes o presión excesiva. Mantener actualizado el controlador correspondiente."
+},
+
+bisagra: {
+    alcance: "Se realiza la inspección física de la estructura del equipo portátil, enfocada en el estado de las bisagras, puntos de sujeción y elementos de soporte de la pantalla.",
+    revisiones: "Se verifica la apertura y cierre de la pantalla, el estado de las bisagras, tornillos, carcasa y puntos de anclaje. Se identifican posibles holguras, fisuras, desajustes o elementos faltantes.",
+    solucion: "Se documenta la condición física encontrada. Si se identifican daños estructurales o elementos de sujeción faltantes, se recomienda gestionar intervención técnica especializada para evitar que la afectación se extienda a otros componentes.",
+    recomendaciones: "Se recomienda evitar abrir o cerrar la pantalla ejerciendo presión sobre un solo extremo y gestionar la reparación de los elementos estructurales afectados."
+},
+
+ram: {
+    alcance: "Se realiza la evaluación del comportamiento del equipo frente a posibles inconvenientes relacionados con la memoria RAM, considerando síntomas como bloqueos, reinicios o dificultades de rendimiento.",
+    revisiones: "Se revisan los síntomas reportados, el reconocimiento de memoria por el sistema y los registros disponibles. Cuando está autorizado, se realizan pruebas de diagnóstico y verificación física de los módulos.",
+    solucion: "Se documentan los resultados de las pruebas realizadas. Si se confirma una falla en un módulo o en la ranura de memoria, se gestiona la sustitución o revisión del componente correspondiente.",
+    recomendaciones: "Se recomienda utilizar módulos compatibles con las especificaciones del fabricante y evitar manipulaciones internas sin autorización técnica."
+},
+
+disco: {
+    alcance: "Se realiza la evaluación del sistema de almacenamiento del equipo debido a posibles inconvenientes de rendimiento, reconocimiento o acceso a la información.",
+    revisiones: "Se revisa el comportamiento del sistema, los mensajes de error y los indicadores de estado del dispositivo de almacenamiento. Se contemplan herramientas de diagnóstico cuando se encuentran disponibles y autorizadas.",
+    solucion: "Se documentan los hallazgos obtenidos. Si las pruebas confirman una condición de deterioro o falla del dispositivo, se recomienda gestionar su reemplazo siguiendo los procedimientos institucionales de respaldo y protección de información.",
+    recomendaciones: "Se recomienda mantener las copias de seguridad conforme a las políticas institucionales y reportar oportunamente errores de lectura, bloqueos o alertas del sistema."
+},
+
+windows: {
+    alcance: "Se realiza la revisión del sistema operativo Windows, debido a novedades que afectan el inicio, estabilidad, rendimiento o funcionamiento de las herramientas del equipo.",
+    revisiones: "Se verifica el comportamiento del sistema, los mensajes de error, las actualizaciones instaladas, los servicios relacionados y los registros disponibles. Se contemplan validaciones de configuración y herramientas de diagnóstico del sistema.",
+    solucion: "Se documentan las acciones realizadas sobre la configuración del sistema operativo, sus componentes y servicios. Se registra el resultado de las pruebas posteriores, sin atribuir la solución a acciones que no hayan sido ejecutadas.",
+    recomendaciones: "Se recomienda mantener Windows actualizado, evitar la instalación de aplicaciones no autorizadas y reportar oportunamente errores recurrentes del sistema."
+},
+
+drivers: {
+    alcance: "Se realiza la revisión de los controladores del equipo, debido a novedades de reconocimiento o funcionamiento de los dispositivos de hardware.",
+    revisiones: "Se verifica el estado de los controladores desde el Administrador de dispositivos, identificando posibles alertas, versiones desactualizadas o errores de reconocimiento. Se valida el componente relacionado con la novedad.",
+    solucion: "Se documenta la actualización, reinstalación o ajuste de los controladores que corresponda. Cuando las pruebas confirman el funcionamiento del dispositivo, se registra el resultado satisfactorio de la intervención.",
+    recomendaciones: "Se recomienda utilizar controladores oficiales y compatibles con el modelo del equipo, evitando herramientas de actualización de terceros no autorizadas."
+},
+
+software: {
+    alcance: "Se realiza la revisión de la aplicación reportada por el usuario, con el propósito de identificar inconvenientes de inicio, ejecución, configuración o acceso a sus funcionalidades.",
+    revisiones: "Se verifican los mensajes de error, la disponibilidad de la aplicación, los permisos del usuario, la configuración y los componentes requeridos para su ejecución. Se revisa si la novedad se presenta de manera general o asociada al perfil del usuario.",
+    solucion: "Se documentan los ajustes realizados sobre la aplicación, su configuración o componentes relacionados. Si la novedad persiste, se registra la necesidad de escalar el caso al equipo especializado correspondiente.",
+    recomendaciones: "Se recomienda mantener la aplicación actualizada, utilizar las versiones autorizadas y reportar los mensajes de error con sus evidencias para facilitar el diagnóstico."
+},
+
+mantenimiento: {
+    alcance: "Se realiza mantenimiento preventivo o correctivo del dispositivo, con el propósito de verificar sus condiciones generales y contribuir a la estabilidad y continuidad de su funcionamiento.",
+    revisiones: "Se inspeccionan las condiciones físicas externas, conexiones, periféricos y comportamiento general del equipo. Las actividades internas se realizan únicamente cuando están autorizadas y bajo los procedimientos establecidos.",
+    solucion: "Se documentan las actividades de mantenimiento efectivamente ejecutadas, incluyendo limpieza, ajustes, verificaciones o correcciones realizadas. Se registra el resultado de las pruebas funcionales posteriores.",
+    recomendaciones: "Se recomienda realizar mantenimientos periódicos de acuerdo con los lineamientos institucionales, mantener el área de trabajo limpia y evitar condiciones que puedan afectar la ventilación del equipo."
+},
+
+fisico: {
+    alcance: "Se realiza la inspección física del activo tecnológico debido a la novedad reportada en su estructura, carcasa, componentes externos o elementos de conexión.",
+    revisiones: "Se verifica el estado físico general, identificando golpes, fisuras, piezas sueltas, tornillos faltantes, deformaciones u otros daños visibles. Se documentan las condiciones encontradas durante la inspección.",
+    solucion: "Se registra la afectación física identificada y se determina si es posible realizar un ajuste o si se requiere intervención especializada. No se atribuye una falla interna sin realizar las pruebas correspondientes.",
+    recomendaciones: "Se recomienda evitar manipular o forzar las partes afectadas y gestionar la reparación mediante el procedimiento institucional correspondiente."
+},
+
+reemplazo: {
+    alcance: "Se realiza la evaluación técnica del activo con el propósito de determinar si las condiciones de funcionamiento permiten continuar con su operación o si se requiere gestionar su reemplazo.",
+    revisiones: "Se revisan los síntomas reportados, el estado físico, el comportamiento funcional y los resultados de las validaciones realizadas. Se documentan las novedades que afectan la disponibilidad o el uso normal del dispositivo.",
+    solucion: "De acuerdo con los hallazgos, se documenta la necesidad de gestionar el reemplazo del activo o componente cuando la falla no puede ser corregida mediante ajustes convencionales o cuando la condición técnica lo justifica. La solicitud deberá tramitarse mediante el procedimiento de inventario y soporte correspondiente.",
+    recomendaciones: "Se recomienda gestionar la cotización, garantía o sustitución del activo, según corresponda, y realizar la entrega del equipo de reemplazo conforme a los controles de inventario y seguridad de la información."
+},
+
+otro: {
+    alcance: "Se realiza la atención técnica de la novedad reportada por el usuario, con el propósito de identificar las condiciones que afectan el funcionamiento del recurso tecnológico y establecer las acciones requeridas.",
+    revisiones: "Se revisan las condiciones reportadas, el comportamiento del dispositivo o servicio y los elementos relacionados con la novedad. Se documentan las verificaciones y pruebas que efectivamente se hayan realizado.",
+    solucion: "Se describen las acciones ejecutadas durante la atención y el resultado obtenido. En caso de no contar con información suficiente para establecer la causa, se deja constancia de que se requiere diagnóstico complementario.",
+    recomendaciones: "Se recomienda realizar seguimiento al comportamiento del recurso y reportar cualquier recurrencia, aportando los mensajes de error o evidencias disponibles."
+}
+
+};
+
+function cargarCaso() {
+    const tipo = document.getElementById("caso").value;
+
+    if (!tipo) return;
+
+    const p = plantillas[tipo];
+
+    document.getElementById("alcance").value = p.alcance;
+    document.getElementById("revisiones").value = p.revisiones;
+    document.getElementById("solucion").value = p.solucion;
+    document.getElementById("recomendaciones").value = p.recomendaciones;
+
+    document.getElementById("borrado").value =
+        "No aplica. Durante la atención del caso no se realiza procedimiento de borrado de información del activo.";
+}
+
+function generarConcepto() {
+
+    const ticket = document.getElementById("ticket").value.trim();
+    const usuario = document.getElementById("usuario").value.trim();
+    const sede = document.getElementById("sede").value.trim();
+
+    const tipo = document.getElementById("activoTipo").value;
+    const marca = document.getElementById("marca").value.trim();
+    const modelo = document.getElementById("modelo").value.trim();
+    const placa = document.getElementById("placa").value.trim();
+    const serial = document.getElementById("serial").value.trim();
+
+    const clasificacion = document.getElementById("clasificacion").value;
+
+    const alcance = document.getElementById("alcance").value.trim();
+    const revisiones = document.getElementById("revisiones").value.trim();
+    const solucion = document.getElementById("solucion").value.trim();
+    const recomendaciones = document.getElementById("recomendaciones").value.trim();
+    const borrado = document.getElementById("borrado").value.trim();
+
+    const campos = [
+        ["ALCANCE", alcance],
+        ["REVISIONES", revisiones],
+        ["DESCRIPCIÓN TÉCNICA DE LA SOLUCIÓN", solucion],
+        ["RECOMENDACIONES TÉCNICAS", recomendaciones],
+        ["VALIDACIÓN DE BORRADO DE INFORMACIÓN", borrado]
+    ];
+
+    const faltantes = campos.filter(c => !c[1]).map(c => c[0]);
+
+    if (faltantes.length) {
+        alert("Por favor complete los siguientes apartados:\n\n" + faltantes.join("\n"));
+        return;
+    }
+
+    let identificacion = [];
+
+    if (tipo) identificacion.push("Tipo de activo: " + tipo);
+    if (marca) identificacion.push("Marca: " + marca);
+    if (modelo) identificacion.push("Modelo: " + modelo);
+    if (placa) identificacion.push("Activo: " + placa);
+    if (serial) identificacion.push("Serial: " + serial);
+
+    let encabezado = "";
+
+    if (ticket) encabezado += "Ticket: " + ticket + "\n";
+    if (usuario) encabezado += "Usuario: " + usuario + "\n";
+    if (sede) encabezado += "Sede: " + sede + "\n";
+
+    if (identificacion.length) {
+        encabezado += "Identificación del activo: " + identificacion.join(" | ") + "\n";
+    }
+
+    encabezado += "Clasificación: " + clasificacion + "\n";
+
+    const concepto =
+        (encabezado ? encabezado + "\n" : "") +
+        "2. ALCANCE\n\n" + alcance + "\n\n" +
+        "3. REVISIONES\n\n" + revisiones + "\n\n" +
+        "4. DESCRIPCIÓN TÉCNICA DE LA SOLUCIÓN\n\n" + solucion + "\n\n" +
+        "5. RECOMENDACIONES TÉCNICAS\n\n" + recomendaciones + "\n\n" +
+        "6. VALIDACIÓN DE BORRADO DE INFORMACIÓN\n\n" + borrado;
+
+    document.getElementById("resultado").textContent = concepto;
+
+    document.getElementById("resultado").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+async function copiarConcepto() {
+    const texto = document.getElementById("resultado").textContent.trim();
+
+    if (!texto || texto.startsWith("El concepto técnico aparecerá")) {
+        alert("Primero debe generar el concepto técnico.");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(texto);
+        alert("Concepto técnico copiado correctamente.");
+    } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = texto;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        alert("Concepto técnico copiado.");
+    }
+}
+
+function limpiarFormulario() {
+
+    if (!confirm("¿Desea limpiar todos los datos del formulario?")) return;
+
+    document.querySelectorAll("input, textarea").forEach(c => {
+        c.value = "";
+    });
+
+    document.getElementById("caso").value = "";
+    document.getElementById("activoTipo").value = "equipo de cómputo";
+    document.getElementById("clasificacion").value = "Hardware";
+
+    document.getElementById("resultado").textContent =
+        "El concepto técnico aparecerá aquí una vez se genere.";
+}
+
+document.getElementById("borrado").value =
+    "No aplica. Durante la atención del caso no se realiza procedimiento de borrado de información del activo.";
+
+</script>
+
+</body>
+</html>
+
